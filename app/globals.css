@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════
+   DESIGN TOKENS  (Tailwind v4 — @theme maps to utilities)
+══════════════════════════════════════════════════════ */
+@theme {
+  /* Colors */
+  --color-bg:       #EFECE7;
+  --color-card:     #FFFFFF;
+  --color-dark:     #1A1917;
+  --color-ink:      #1C1B19;
+  --color-muted:    #6E6C68;
+  --color-border:   rgba(28, 27, 25, 0.10);
+  --color-nav-pill: rgba(28, 27, 25, 0.07);
+
+  /* Font */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Border radius */
+  --radius-pill: 100px;
+  --radius-card: 18px;
+  --radius-card-sm: 14px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   BASE
+══════════════════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: #EFECE7;
+  color: #1C1B19;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+
+/* ═══════════════════════════════════════════════════════
+   ORBIT CARD FLIP ANIMATION
+   (CSS transforms + preserve-3d can't be done in Tailwind)
+══════════════════════════════════════════════════════ */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+.card-back {
+  transform: rotateY(180deg);
+  background: #1A1917;
+}
+
+/* ═══════════════════════════════════════════════════════
+   HERO ROLE CYCLING ANIMATION
+══════════════════════════════════════════════════════ */
+.hero-role {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(110%);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.hero-role.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════════════════
+   SHARED BUTTON
+══════════════════════════════════════════════════════ */
+.btn-pill {
+  display: inline-block;
+  background: #1C1B19;
+  color: #fff;
+  padding: 15px 30px;
+  border-radius: 100px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+  font-family: var(--font-sans);
+}
+.btn-pill:hover {
+  opacity: 0.82;
+  transform: translateY(-1px);
+}
+
+/* ═══════════════════════════════════════════════════════
+   WORK CARD IMAGE HOVER
+══════════════════════════════════════════════════════ */
+.work-card:hover .work-img {
+  transform: scale(1.04);
+}
