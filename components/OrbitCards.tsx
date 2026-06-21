@@ -15,8 +15,8 @@ const CARDS = [
 ];
 
 const ORBIT_DURATION = 80000; // ms for one full revolution — slower, lazier spin
-const CARD_W = 90;
-const CARD_H = 120;
+const CARD_W = 110;
+const CARD_H = 144;
 const FLIP_CYCLE = 8000;    // ms for one full sequential cycle through all cards
 const FLIP_DURATION = 1200; // ms the flip class stays on (matches CSS transition)
 
@@ -117,7 +117,7 @@ export default function OrbitCards() {
                   src={card.src}
                   alt={card.alt}
                   fill
-                  sizes="90px"
+                  sizes="110px"
                   className="object-cover"
                   priority={i < 2}
                 />
