@@ -32,8 +32,8 @@ export default function Testimonials() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {TESTIMONIALS.map((t, i) => (
-            <ScrollReveal key={t.name} delay={i * 0.1} as="article">
-              <div className="bg-card rounded-[18px] p-9 flex flex-col gap-5 h-full">
+            <ScrollReveal key={t.name} delay={i * 0.1}>
+              <article className="bg-card rounded-[18px] p-9 flex flex-col gap-5 h-full">
                 <Image
                   src={t.logo}
                   alt={t.logoAlt}
@@ -48,7 +48,7 @@ export default function Testimonials() {
                   <p className="text-sm font-bold text-ink">{t.name}</p>
                   <p className="text-[13px] text-muted">{t.title}</p>
                 </footer>
-              </div>
+              </article>
             </ScrollReveal>
           ))}
         </div>

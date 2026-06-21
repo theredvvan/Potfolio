@@ -46,8 +46,8 @@ export default function Work() {
 
         <div className="flex flex-col gap-6">
           {PROJECTS.map((project, i) => (
-            <ScrollReveal key={project.slug} delay={i * 0.08} as="article">
-              <div className="bg-card rounded-[18px] overflow-hidden group work-card transition-shadow duration-300 hover:shadow-[0_8px_40px_rgba(0,0,0,0.10)]">
+            <ScrollReveal key={project.slug} delay={i * 0.08}>
+              <article className="bg-card rounded-[18px] overflow-hidden group work-card transition-shadow duration-300 hover:shadow-[0_8px_40px_rgba(0,0,0,0.10)]">
                 <Link
                   href={`/works/${project.slug}`}
                   aria-label={`View ${project.title} case study`}
@@ -110,7 +110,7 @@ export default function Work() {
                     </p>
                   </div>
                 </Link>
-              </div>
+              </article>
             </ScrollReveal>
           ))}
         </div>

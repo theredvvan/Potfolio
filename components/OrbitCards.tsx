@@ -14,9 +14,11 @@ const CARDS = [
   { src: '/images/card-8.png', alt: 'Project card 8' },
 ];
 
-const ORBIT_DURATION = 50000; // ms for one full revolution
-const CARD_W = 115;
-const CARD_H = 155;
+const ORBIT_DURATION = 80000; // ms for one full revolution — slower, lazier spin
+const CARD_W = 90;
+const CARD_H = 120;
+const FLIP_CYCLE = 8000;    // ms for one full sequential cycle through all cards
+const FLIP_DURATION = 1200; // ms the flip class stays on (matches CSS transition)
 
 export default function OrbitCards() {
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -28,27 +30,18 @@ export default function OrbitCards() {
   const computeRadius = useCallback(() => {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
+    // Perfect circle: x === y, capped by whichever axis is smaller
+    let r: number;
     if (vw <= 480) {
-      radiusRef.current = {
-        x: Math.min(vw * 0.33, 130),
-        y: Math.min(vh * 0.25, 120),
-      };
+      r = Math.min(vw * 0.57, vh * 0.525);
     } else if (vw <= 768) {
-      radiusRef.current = {
-        x: Math.min(vw * 0.37, 260),
-        y: Math.min(vh * 0.26, 160),
-      };
+      r = Math.min(vw * 0.54, vh * 0.555);
     } else if (vw <= 1024) {
-      radiusRef.current = {
-        x: Math.min(vw * 0.36, 360),
-        y: Math.min(vh * 0.28, 190),
-      };
+      r = Math.min(vw * 0.48, vh * 0.555);
     } else {
-      radiusRef.current = {
-        x: Math.min(vw * 0.34, 460),
-        y: Math.min(vh * 0.30, 230),
-      };
+      r = Math.min(vw * 0.42, vh * 0.57);
     }
+    radiusRef.current = { x: r, y: r };
   }, []);
 
   useEffect(() => {
@@ -57,30 +50,20 @@ export default function OrbitCards() {
     const handleResize = () => computeRadius();
     window.addEventListener('resize', handleResize, { passive: true });
 
-    // ── Staggered flip timers ─────────────────────────────────────────────
-    const timeouts: ReturnType<typeof setTimeout>[] = [];
-    const intervals: ReturnType<typeof setInterval>[] = [];
+    // ── Sequential flip: card 0 → 1 → 2 → … → 7, full cycle = FLIP_CYCLE ──
+    const gap = FLIP_CYCLE / CARDS.length; // ms between each card's flip
+    let currentCard = 0;
 
-    innerRefs.current.forEach((inner, i) => {
-      if (!inner) return;
-
-      const flipDuration = 1150; // ms before removing class (750ms anim + ~400ms pause)
-      const interval = 4200 + i * 350 + Math.random() * 2000;
-      const initialDelay = i * 700 + Math.random() * 1000;
-
-      const doFlip = () => {
+    const flipNext = () => {
+      const inner = innerRefs.current[currentCard];
+      if (inner) {
         inner.classList.add('is-flipped');
-        setTimeout(() => inner.classList.remove('is-flipped'), flipDuration);
-      };
+        setTimeout(() => inner.classList.remove('is-flipped'), FLIP_DURATION);
+      }
+      currentCard = (currentCard + 1) % CARDS.length;
+    };
 
-      const t = setTimeout(() => {
-        doFlip();
-        const id = setInterval(doFlip, interval);
-        intervals.push(id);
-      }, initialDelay);
-
-      timeouts.push(t);
-    });
+    const flipInterval = setInterval(flipNext, gap);
 
     // ── Orbit rAF loop ────────────────────────────────────────────────────
     const tick = (timestamp: number) => {
@@ -104,8 +87,7 @@ export default function OrbitCards() {
 
     return () => {
       window.removeEventListener('resize', handleResize);
-      timeouts.forEach(clearTimeout);
-      intervals.forEach(clearInterval);
+      clearInterval(flipInterval);
       cancelAnimationFrame(rafRef.current);
     };
   }, [computeRadius]);
@@ -135,7 +117,7 @@ export default function OrbitCards() {
                   src={card.src}
                   alt={card.alt}
                   fill
-                  sizes="115px"
+                  sizes="90px"
                   className="object-cover"
                   priority={i < 2}
                 />

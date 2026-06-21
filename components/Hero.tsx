@@ -24,7 +24,7 @@ function GlobeIcon() {
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen min-h-[100dvh] flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen min-h-[100dvh] flex items-center justify-center overflow-x-hidden">
       {/* Orbiting cards (client component, behind text) */}
       <OrbitCards />
 
@@ -34,7 +34,7 @@ export default function Hero() {
         style={{ zIndex: 10 }}
       >
         <h1
-          className="font-black text-ink leading-none tracking-[-0.04em] mb-2"
+          className="font-extrabold text-ink leading-none tracking-[-0.04em] mb-2"
           style={{ fontSize: 'clamp(52px, 8vw, 100px)' }}
         >
           I'm Redwan

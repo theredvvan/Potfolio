@@ -50,8 +50,8 @@ export default function Services() {
           {/* Right: service cards */}
           <div className="flex flex-col gap-4">
             {SERVICES.map((s, i) => (
-              <ScrollReveal key={s.title} delay={i * 0.1 + 0.1} as="article">
-                <div className="bg-card rounded-[18px] px-7 py-6 flex items-center justify-between gap-6 hover:shadow-[0_4px_20px_rgba(0,0,0,0.07)] transition-shadow duration-300">
+              <ScrollReveal key={s.title} delay={i * 0.1 + 0.1}>
+                <article className="bg-card rounded-[18px] px-7 py-6 flex items-center justify-between gap-6 hover:shadow-[0_4px_20px_rgba(0,0,0,0.07)] transition-shadow duration-300">
                   <div>
                     <h3 className="text-lg font-bold tracking-[-0.02em] text-ink mb-1">
                       {s.title}
@@ -65,7 +65,7 @@ export default function Services() {
                     height={80}
                     className="w-[100px] h-[80px] object-cover rounded-[10px] flex-shrink-0"
                   />
-                </div>
+                </article>
               </ScrollReveal>
             ))}
           </div>
